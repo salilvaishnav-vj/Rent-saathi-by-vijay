@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff2ff"><link rel="manifest" href="manifest.webmanifest">
+<title>Rent Saathi by Vijay</title>
+<style>
+:root{--blue:#1677b8;--pale:#eaf6ff;--ink:#17324a;--muted:#60788d;--line:#d8e8f3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4faff;color:var(--ink);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#dff2ff,#fff);padding:18px 16px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:21px;margin:0;color:#125b8d}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+button,.btn{border:0;border-radius:11px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+button.secondary,.btn.secondary{background:#e3f2fc;color:#145b89;border:1px solid #c5e3f5}
+main{max-width:1100px;margin:16px auto;padding:0 14px 40px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
+nav button{white-space:nowrap;background:#e3f2fc;color:#145b89}nav button.active{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #164c7010}
+.stat b{display:block;font-size:23px;color:#126da8}.stat span{font-size:12px;color:var(--muted)}
+.card{margin-top:12px}.card h2{font-size:17px;margin:0 0 12px}
+form .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+label{display:block;font-size:13px;color:#48657b}input,select,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #cfe0ec;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+input[type=file]{padding:8px;font-size:12px}textarea{min-height:75px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#45657c;background:#f5fbff}
+.tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.pill{background:#e5f5ff;color:#176a9e;padding:3px 8px;border-radius:30px;font-size:11px}
+.rowbtn{padding:6px 9px;font-size:12px;margin:2px}.notice{background:#fff8df;border:1px solid #f2df9e;padding:11px;border-radius:10px;color:#715b1b;font-size:12px;line-height:1.5}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}form .fields{grid-template-columns:1fr}.head{align-items:flex-start}}
+@media print{header,nav,.noprint,button{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}main{margin:0;padding:0}.printtitle{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>🏠 Rent Saathi <span style="font-weight:400">by Vijay</span></h1><div class="sub" id="tagline">किराया • बिजली बिल • भुगतान • रसीद</div></div><div class="actions" style="margin:0"><button class="secondary" id="langBtn">English</button><button class="secondary" onclick="window.print()" id="printTop">PDF डाउनलोड / प्रिंट</button></div></div></header>
+<main>
+<nav class="noprint" id="nav">
+<button class="active" data-tab="dashboard">डैशबोर्ड</button><button data-tab="tenants">किरायेदार</button><button data-tab="billing">बिल / खर्च</button><button data-tab="payments">भुगतान</button><button data-tab="owner">मकान मालिक / सेटिंग</button>
+</nav>
+<section id="dashboard" class="tab">
+<div class="grid">
+<div class="stat"><b id="sRooms">0</b><span>कुल कमरे</span></div><div class="stat"><b id="sOccupied">0</b><span>भरे हुए कमरे</span></div><div class="stat"><b id="sRent">₹0</b><span>मासिक किराया</span></div><div class="stat"><b id="sDue">₹0</b><span>कुल किराया − कुल जमा*</span></div><div class="stat"><b id="sVacant">0</b><span>खाली कमरे</span></div>
+</div>
+<div class="card"><h2>त्वरित जानकारी</h2><p class="muted">किरायेदार जोड़ें, मीटर रीडिंग से बिल बनाएँ और भुगतान दर्ज करके रसीद प्रिंट करें।</p><div class="notice">यह शुरुआती संस्करण डेटा इसी डिवाइस के ब्राउज़र में सेव करता है। क्लाउड सिंक, स्वचालित SMS/WhatsApp और वास्तविक UPI भुगतान सत्यापन अगले चरण में सुरक्षित सर्वर/सेवा जोड़कर सक्षम होंगे। पूरा आधार नंबर या आधार की फोटो इस शुरुआती संस्करण में सेव न करें। केवल आखिरी 4 अंक रखें।</div></div>
+</section>
+<section id="tenants" class="tab hidden">
+<div class="card"><h2 id="tenantHeading">नया किरायेदार जोड़ें</h2>
+<form id="tenantForm"><input type="hidden" id="editId"><div class="fields">
+<label>पूरा नाम / Full name<input id="name" required></label><label>पिता/अभिभावक का नाम<input id="father"></label>
+<label>मोबाइल नंबर<input id="phone" inputmode="tel"></label><label>कमरा नंबर<input id="room" required></label>
+<label>मासिक किराया (₹)<input id="rent" type="number" min="0" required></label><label>एडवांस / जमा (₹)<input id="deposit" type="number" min="0" value="0"></label>
+<label>रहने की तारीख<input id="movein" type="date"></label><label>पहचान संख्या के आखिरी 4 अंक (वैकल्पिक)<input id="aadhaar" inputmode="numeric" maxlength="4" placeholder="केवल आखिरी 4 अंक"></label>
+<label>किरायेदार की फोटो<input id="photo" type="file" accept="image/*"></label><label>पहचान दस्तावेज़ फोटो<input id="doc" type="file" accept="image/*,application/pdf"></label>
+<label style="grid-column:1/-1">पता<textarea id="address"></textarea></label>
+</div><div class="actions"><button type="submit">सेव करें</button><button type="button" class="secondary" onclick="resetTenant()">क्लियर</button></div></form></div>
+<div class="card"><h2>किरायेदार सूची</h2><input id="tenantSearch" placeholder="नाम / कमरा / मोबाइल खोजें"><div class="tablewrap"><table><thead><tr><th>नाम / कमरा</th><th>मोबाइल</th><th>किराया</th><th>कार्रवाई</th></tr></thead><tbody id="tenantRows"></tbody></table></div></div>
+</section>
+<section id="billing" class="tab hidden">
+<div class="card"><h2>बिजली बिल बनाएँ</h2><form id="billForm"><div class="fields">
+<label>किरायेदार<select id="billTenant" required></select></label><label>बिल महीना<input id="billMonth" type="month" required></label>
+<label>पुरानी मीटर रीडिंग<input id="oldRead" type="number" min="0" required></label><label>नई मीटर रीडिंग<input id="newRead" type="number" min="0" required></label>
+<label>प्रति यूनिट दर (₹)<input id="unitRate" type="number" min="0" step="0.01" value="8" required></label><label>अन्य/फिक्स चार्ज (₹)<input id="fixedCharge" type="number" min="0" value="0"></label>
+</div><p id="billCalc" class="muted">यूनिट और कुल बिल अपने आप गणना होंगे।</p><button type="submit">बिल सेव करें</button></form></div>
+<div class="card"><h2>अन्य खर्च जोड़ें</h2><form id="expenseForm"><div class="fields"><label>किरायेदार<select id="expenseTenant" required></select></label><label>खर्च का नाम<input id="expenseName" placeholder="पानी / सफाई / मरम्मत" required></label><label>राशि (₹)<input id="expenseAmount" type="number" min="0" required></label><label>महीना<input id="expenseMonth" type="month" required></label></div><button style="margin-top:10px">खर्च सेव करें</button></form></div>
+<div class="card"><h2>बिल और खर्च रिकॉर्ड</h2><div class="tablewrap"><table><thead><tr><th>महीना</th><th>किरायेदार</th><th>विवरण</th><th>राशि</th><th></th></tr></thead><tbody id="billRows"></tbody></table></div></div>
+</section>
+<section id="payments" class="tab hidden">
+<div class="card"><h2>भुगतान दर्ज करें</h2><form id="paymentForm"><div class="fields"><label>किरायेदार<select id="payTenant" required></select></label><label>तारीख<input id="payDate" type="date" required></label><label>राशि (₹)<input id="payAmount" type="number" min="1" required></label><label>भुगतान तरीका<select id="payMethod"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></label><label>किस मद के लिए<input id="payFor" placeholder="किराया / बिजली / अन्य"></label><label>UPI Transaction ID (वैकल्पिक)<input id="txn"></label></div><button style="margin-top:10px">भुगतान सेव करें</button></form></div>
+<div class="card"><h2>भुगतान इतिहास / रसीद</h2><div class="tablewrap"><table><thead><tr><th>तारीख</th><th>किरायेदार</th><th>राशि</th><th>तरीका</th><th>रसीद</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
+<div class="card"><h2>महीने का हिसाब / PDF रिपोर्ट</h2><div class="fields"><label>रिपोर्ट का महीना<input id="reportMonth" type="month"></label></div><div class="actions"><button onclick="monthlyReport()">महीने का हिसाब देखें / PDF</button></div><div id="monthSummary" class="muted"></div></div><div class="card"><h2>UPI विवरण</h2><div class="fields"><label>UPI ID<input id="upiId" placeholder="name@bank"></label><label>QR कोड इमेज<input id="upiQr" type="file" accept="image/*"></label></div><div class="actions"><button onclick="saveUpi()">UPI विवरण सेव करें</button><button class="secondary" onclick="showQr()">QR देखें / प्रिंट</button></div><div id="qrPreview"></div></div>
+</section>
+<section id="owner" class="tab hidden">
+<div class="card"><h2>मकान मालिक की जानकारी</h2><div class="fields"><label>कुल कमरे<input id="totalRooms" type="number" min="1" max="500" value="10"></label><label>मकान मालिक का नाम<input id="ownerName"></label><label>मोबाइल नंबर<input id="ownerPhone"></label><label style="grid-column:1/-1">पता<textarea id="ownerAddress"></textarea></label></div><div class="actions"><button onclick="saveOwner()">जानकारी सेव करें</button><button class="secondary" onclick="exportData()">डेटा बैकअप डाउनलोड</button><button class="secondary" onclick="tenantListPDF()">किरायेदार सूची PDF</button><label class="btn secondary" style="display:inline-block">बैकअप इम्पोर्ट<input type="file" id="importFile" accept="application/json" hidden></label></div><p class="muted">बैकअप फाइल सुरक्षित जगह रखें। इस संस्करण में ऑनलाइन क्लाउड बैकअप अभी सक्रिय नहीं है। *डैशबोर्ड का भुगतान अंतर केवल कुल किराया और कुल दर्ज भुगतान का अंतर है; महीनेवार बकाया के लिए महीने का हिसाब देखें।</p></div>
+<div class="card"><h2>ऐप सुरक्षा</h2><label>6 अंकों का PIN सेट / बदलें<input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="नया 6 अंकों का PIN"></label><div class="actions"><button onclick="savePin()">PIN सेव करें</button><button class="secondary" onclick="clearPin()">PIN हटाएँ</button></div><p class="muted">यह प्रारंभिक PIN सुविधा है; बायोमेट्रिक और सुरक्षित रिकवरी को अगले संस्करण में डिवाइस-स्तरीय सुरक्षा के साथ जोड़ना होगा।</p></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let db=JSON.parse(localStorage.getItem('rentSaathiDB')||'{"tenants":[],"bills":[],"expenses":[],"payments":[],"owner":{},"upi":{}}');
+const save=()=>{localStorage.setItem('rentSaathiDB',JSON.stringify(db));render()};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function tab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+let english=false;
+$('langBtn').onclick=()=>{english=!english;$('langBtn').textContent=english?'हिंदी':'English';document.documentElement.lang=english?'en':'hi';document.querySelector('[data-tab="dashboard"]').textContent=english?'Dashboard':'डैशबोर्ड';document.querySelector('[data-tab="tenants"]').textContent=english?'Tenants':'किरायेदार';document.querySelector('[data-tab="billing"]').textContent=english?'Bills / Expenses':'बिल / खर्च';document.querySelector('[data-tab="payments"]').textContent=english?'Payments':'भुगतान';document.querySelector('[data-tab="owner"]').textContent=english?'Owner / Settings':'मकान मालिक / सेटिंग';};
+function fileData(file){return new Promise(res=>{if(!file)return res('');let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)})}
+$('tenantForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID();let old=db.tenants.find(t=>t.id===id)||{};let photo=await fileData($('photo').files[0]),doc=await fileData($('doc').files[0]);let t={id,name:$('name').value.trim(),father:$('father').value,phone:$('phone').value,room:$('room').value,rent:+$('rent').value,deposit:+$('deposit').value,movein:$('movein').value,aadhaar:$('aadhaar').value,address:$('address').value,photo:photo||old.photo||'',doc:doc||old.doc||''};let i=db.tenants.findIndex(x=>x.id===id);if(i>=0)db.tenants[i]=t;else db.tenants.push(t);resetTenant();save()};
+function resetTenant(){$('tenantForm').reset();$('editId').value='';$('tenantHeading').textContent='नया किरायेदार जोड़ें'}
+function editTenant(id){let t=db.tenants.find(x=>x.id===id);if(!t)return;Object.keys({name:1,father:1,phone:1,room:1,rent:1,deposit:1,movein:1,aadhaar:1,address:1}).forEach(k=>$(k).value=t[k]??'');$('editId').value=id;$('tenantHeading').textContent='किरायेदार विवरण बदलें';tab('tenants');scrollTo(0,0)}
+function delTenant(id){if(confirm('क्या यह किरायेदार रिकॉर्ड हटाएँ?')){db.tenants=db.tenants.filter(t=>t.id!==id);save()}}
+$('tenantSearch').oninput=render;
+function fillSelect(id){let el=$(id),v=el.value;el.innerHTML='<option value="">किरायेदार चुनें</option>'+db.tenants.map(t=>`<option value="${t.id}">${esc(t.name)} — ${esc(t.room)}</option>`).join('');el.value=v}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let q=($('tenantSearch')?.value||'').toLowerCase();
+$('tenantRows').innerHTML=db.tenants.filter(t=>(t.name+t.room+t.phone).toLowerCase().includes(q)).map(t=>`<tr><td><b>${esc(t.name)}</b><br><span class="pill">कमरा ${esc(t.room)}</span></td><td>${esc(t.phone)}</td><td>${money(t.rent)}</td><td><button class="rowbtn" onclick="editTenant('${t.id}')">Edit</button><button class="rowbtn secondary" onclick="delTenant('${t.id}')">Delete</button><button class="rowbtn secondary" onclick="tenantPDF('${t.id}')">PDF डाउनलोड</button></td></tr>`).join('');
+['billTenant','expenseTenant','payTenant'].forEach(fillSelect);
+const total=Number(db.owner.totalRooms||10), occupied=new Set(db.tenants.map(t=>String(t.room).trim())).size; $('sRooms').textContent=total;$('sOccupied').textContent=occupied;$('sVacant').textContent=Math.max(0,total-occupied);$('sRent').textContent=money(db.tenants.reduce((a,t)=>a+t.rent,0));
+$('sDue').textContent=money(db.tenants.reduce((a,t)=>a+t.rent,0)-db.payments.reduce((a,p)=>a+p.amount,0));
+$('billRows').innerHTML=[...db.bills.map(b=>({...b,type:'बिजली'})),...db.expenses.map(b=>({...b,type:b.name}))].map(b=>`<tr><td>${esc(b.month)}</td><td>${esc(db.tenants.find(t=>t.id===b.tenantId)?.name||'—')}</td><td>${b.type}${b.units!==undefined?' ('+b.units+' यूनिट)':''}</td><td>${money(b.total??b.amount)}</td><td><button class="rowbtn secondary" onclick="printBill('${b.id}')">PDF डाउनलोड</button></td></tr>`).join('');
+$('paymentRows').innerHTML=db.payments.slice().reverse().map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(db.tenants.find(t=>t.id===p.tenantId)?.name||'—')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td><button class="rowbtn" onclick="receipt('${p.id}')">PDF रसीद</button></td></tr>`).join('');
+}
+$('billForm').onsubmit=e=>{e.preventDefault();let old=+$('oldRead').value,nw=+$('newRead').value;if(nw<old)return alert('नई रीडिंग पुरानी रीडिंग से कम नहीं हो सकती।');let units=nw-old,rate=+$('unitRate').value,fixed=+$('fixedCharge').value;db.bills.push({id:crypto.randomUUID(),tenantId:$('billTenant').value,month:$('billMonth').value,old,new:nw,units,rate,fixed,total:units*rate+fixed});e.target.reset();$('unitRate').value=8;save()};
+['oldRead','newRead','unitRate','fixedCharge'].forEach(id=>$(id).oninput=()=>{let u=+$('newRead').value-+$('oldRead').value;$('billCalc').textContent=u>=0?`${u} यूनिट × ₹${$('unitRate').value||0} + ₹${$('fixedCharge').value||0} = ${money(u*(+$('unitRate').value)+(+ $('fixedCharge').value))}`:'रीडिंग जाँचें'});
+$('expenseForm').onsubmit=e=>{e.preventDefault();db.expenses.push({id:crypto.randomUUID(),tenantId:$('expenseTenant').value,name:$('expenseName').value,amount:+$('expenseAmount').value,month:$('expenseMonth').value});e.target.reset();save()};
+$('paymentForm').onsubmit=e=>{e.preventDefault();db.payments.push({id:crypto.randomUUID(),tenantId:$('payTenant').value,date:$('payDate').value,amount:+$('payAmount').value,method:$('payMethod').value,for:$('payFor').value,txn:$('txn').value});e.target.reset();save()};
+function printDoc(title,body){let w=window.open('','_blank');if(!w)return alert('पॉप-अप अनुमति दें।');w.document.write(`<html><head><title>${title}</title><style>body{font:15px Arial;padding:28px;color:#123}h1{color:#1677b8}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ddd;padding:9px}button{padding:10px}</style></head><body><h1>Rent Saathi by Vijay</h1><h2>${title}</h2>${body}<p>मकान मालिक: ${esc(db.owner.name||'')} | ${esc(db.owner.phone||'')}</p><p>${esc(db.owner.address||'')}</p><button onclick="print()">PDF डाउनलोड / प्रिंट</button><p style="font-size:12px;color:#567">Android में Print स्क्रीन पर “Save as PDF” चुनें और फाइल सेव करें।</p></body></html>`);w.document.close()}
+function tenantPDF(id){let t=db.tenants.find(x=>x.id===id);printDoc('किरायेदार विवरण',`<table>${[['नाम',t.name],['पिता/अभिभावक',t.father],['मोबाइल',t.phone],['कमरा',t.room],['किराया',money(t.rent)],['एडवांस',money(t.deposit)],['पता',t.address],['रहने की तारीख',t.movein]].map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1]||'')}</td></tr>`).join('')}</table>${t.photo?`<p><img src="${t.photo}" style="max-width:120px"></p>`:''}`)}
+function receipt(id){let p=db.payments.find(x=>x.id===id),t=db.tenants.find(x=>x.id===p.tenantId);printDoc('किराया / भुगतान रसीद',`<table>${[['रसीद संख्या',p.id.slice(0,8)],['किरायेदार',t?.name],['कमरा',t?.room],['तारीख',p.date],['राशि',money(p.amount)],['भुगतान तरीका',p.method],['विवरण',p.for],['ट्रांजैक्शन ID',p.txn]].map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1]||'')}</td></tr>`).join('')}</table>`)}
+function printBill(id){let b=[...db.bills,...db.expenses].find(x=>x.id===id),t=db.tenants.find(x=>x.id===b.tenantId);printDoc('बिल / खर्च विवरण',`<table>${[['किरायेदार',t?.name],['कमरा',t?.room],['महीना',b.month],['विवरण',b.units!==undefined?'बिजली बिल':'अन्य खर्च'],['यूनिट',b.units],['राशि',money(b.total??b.amount)]].map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1]??'')}</td></tr>`).join('')}</table>`)}
+
+function monthlyReport(){
+ const m=$('reportMonth').value;if(!m)return alert('रिपोर्ट का महीना चुनें');
+ const pays=db.payments.filter(p=>(p.date||'').slice(0,7)===m);
+ const bills=db.bills.filter(b=>b.month===m), expenses=db.expenses.filter(x=>x.month===m);
+ const rentDue=db.tenants.reduce((sum,t)=>sum+(t.movein && t.movein.slice(0,7)>m?0:Number(t.rent||0)),0);
+ const paid=pays.reduce((a,p)=>a+Number(p.amount||0),0), electricity=bills.reduce((a,b)=>a+Number(b.total||0),0), other=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ const rows=[...db.tenants.map(t=>{let tp=pays.filter(p=>p.tenantId===t.id).reduce((a,p)=>a+Number(p.amount||0),0);return `<tr><td>${esc(t.name)}</td><td>${esc(t.room)}</td><td>${money(t.rent)}</td><td>${money(tp)}</td><td>${money(Number(t.rent||0)-tp)}</td></tr>`}).join('')];
+ const summary=`<p><b>महीना:</b> ${esc(m)} | <b>कुल मासिक किराया:</b> ${money(rentDue)} | <b>इस महीने जमा:</b> ${money(paid)} | <b>किराया अंतर:</b> ${money(rentDue-paid)} | <b>बिजली बिल:</b> ${money(electricity)} | <b>अन्य खर्च:</b> ${money(other)}</p>`;
+ $('monthSummary').innerHTML=summary;
+ printDoc('मासिक हिसाब - '+m,summary+`<h3>किरायेदार अनुसार भुगतान</h3><table><tr><td><b>नाम</b></td><td><b>कमरा</b></td><td><b>मासिक किराया</b></td><td><b>जमा भुगतान</b></td><td><b>अंतर</b></td></tr>${rows.join('')}</table><p><b>बिजली बिल रिकॉर्ड:</b></p><table>${bills.map(b=>`<tr><td>${esc(db.tenants.find(t=>t.id===b.tenantId)?.name||'—')}</td><td>${b.units||0} यूनिट</td><td>${money(b.total)}</td></tr>`).join('')||'<tr><td>कोई रिकॉर्ड नहीं</td></tr>'}</table><p><b>अन्य खर्च:</b></p><table>${expenses.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(db.tenants.find(t=>t.id===x.tenantId)?.name||'—')}</td><td>${money(x.amount)}</td></tr>`).join('')||'<tr><td>कोई रिकॉर्ड नहीं</td></tr>'}</table>`);
+}
+
+function saveOwner(){db.owner={...db.owner,name:$('ownerName').value,phone:$('ownerPhone').value,address:$('ownerAddress').value,totalRooms:Math.max(1,Number($('totalRooms').value)||10)};save();alert('मकान मालिक की जानकारी सेव हो गई।')}
+function tenantListPDF(){let rows=db.tenants.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.room)}</td><td>${esc(t.phone)}</td><td>${money(t.rent)}</td></tr>`).join('');printDoc('किरायेदार सूची',`<table><tr><td><b>नाम</b></td><td><b>कमरा</b></td><td><b>मोबाइल</b></td><td><b>मासिक किराया</b></td></tr>${rows}</table><p>कुल किरायेदार: ${db.tenants.length}</p>`)}
+function saveUpi(){db.upi.id=$('upiId').value;let f=$('upiQr').files[0];if(f)fileData(f).then(x=>{db.upi.qr=x;save();alert('UPI विवरण सेव हुआ')});else{save();alert('UPI ID सेव हुई')}}
+function showQr(){let q=db.upi.qr;$('qrPreview').innerHTML=q?`<img src="${q}" style="max-width:220px;display:block;margin:12px 0"><p>${esc(db.upi.id||'')}</p>`:`<p class="muted">पहले QR इमेज अपलोड करें।</p>`}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rent-saathi-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();alert('बैकअप इम्पोर्ट हो गया')}catch{alert('यह बैकअप फाइल सही नहीं है')}};r.readAsText(f)};
+function savePin(){let p=$('pinInput').value;if(!/^\d{6}$/.test(p))return alert('6 अंकों का PIN डालें');localStorage.setItem('rentSaathiPin',p);$('pinInput').value='';alert('PIN सेव हुआ। यह शुरुआती संस्करण का साधारण PIN है।')}
+function clearPin(){if(confirm('PIN हटाएँ?')){localStorage.removeItem('rentSaathiPin');alert('PIN हटाया गया')}}
+$('reportMonth').value=new Date().toISOString().slice(0,7);$('ownerName').value=db.owner.name||'';$('ownerPhone').value=db.owner.phone||'';$('ownerAddress').value=db.owner.address||'';$('totalRooms').value=db.owner.totalRooms||10;
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

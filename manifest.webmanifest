@@ -1,0 +1,9 @@
+{
+  "name": "Rent Saathi by Vijay",
+  "short_name": "Rent Saathi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4faff",
+  "theme_color": "#dff2ff",
+  "description": "Tenant, rent, electricity bill and payment management"
+}
